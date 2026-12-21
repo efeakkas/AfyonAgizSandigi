@@ -11,6 +11,7 @@ enum class Tur(val ad: String) {
  * @param koken  Hikâyesi veya sözcüklerin açıklaması. Kesin olmayanlar "Rivayete göre" diye başlar.
  * @param dil    Yalnızca başka dillerdeki deyimlerde: "İngilizce" gibi
  * @param birebir Yalnızca başka dillerdeki deyimlerde: kelimesi kelimesine çevirisi
+ * @param kaynak  Köken bilgisinin alındığı yayın. Boşsa uygulama "kaynakla doğrulanmadı" diye belirtir.
  */
 data class Deyim(
     val soz: String,
@@ -21,6 +22,7 @@ data class Deyim(
     val koken: String? = null,
     val dil: String? = null,
     val birebir: String? = null,
+    val kaynak: String? = null,
 )
 
 private val harfler = mapOf(

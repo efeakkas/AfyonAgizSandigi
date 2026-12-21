@@ -40,4 +40,27 @@ class DeyimTest {
             assertEquals(d.tur == Tur.BASKA_DIL, d.dil != null && d.birebir != null, d.soz)
         }
     }
+
+    @Test
+    fun testSorulariGecerlidir() {
+        repeat(200) { no ->
+            val sorular = testUret(deyimler, no)
+            assertEquals(SORU_SAYISI, sorular.map { it.deyim }.toSet().size)
+            sorular.forEach {
+                assertEquals(4, it.secenekler.toSet().size)
+                assertTrue(it.dogru in 0..3)
+            }
+            assertEquals(sorular, testUret(deyimler, no))
+            assertEquals(SORU_SAYISI, dogruSayisi(sorular, sorular.joinToString("") { it.dogru.toString() }))
+            assertEquals(0, dogruSayisi(sorular, sorular.joinToString("") { ((it.dogru + 1) % 4).toString() }))
+        }
+    }
+
+    @Test
+    fun favorilerKaydedilipGeriOkunur() {
+        val secilen = setOf("Derdini Marko Paşa'ya anlat", "Şapa oturmak")
+        assertEquals(secilen, favorileriCoz(favorileriYaz(secilen)))
+        assertEquals(emptySet(), favorileriCoz(""))
+        assertEquals(emptySet(), favorileriCoz(favorileriYaz(emptySet())))
+    }
 }

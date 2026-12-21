@@ -11,7 +11,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        setContent { Tema { App() } }
+        val tercihler = getSharedPreferences("deyim", MODE_PRIVATE)
+        val depo = object : Depo {
+            override fun oku() = tercihler.getString("favoriler", "").orEmpty()
+            override fun yaz(metin: String) = tercihler.edit().putString("favoriler", metin).apply()
+        }
+        setContent { Tema { App(depo) } }
     }
 }
 

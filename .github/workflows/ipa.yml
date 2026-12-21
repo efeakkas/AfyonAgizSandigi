@@ -37,3 +37,36 @@ jobs:
           name: DeyimSandigi-ipa
           path: DeyimSandigi.ipa
           if-no-files-found: error
+
+  # Uygulamayı iPhone simülatöründe açar; çökerse hata verir, ekran görüntüsünü saklar.
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Xcode projesini üret
+        run: brew install xcodegen && cd iosApp && xcodegen
+      - name: Derle
+        run: |
+          xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
+      - name: Aç ve kontrol et
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for l in json.load(sys.stdin)['devices'].values() for d in l if d['name'].startswith('iPhone')))")
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" DerivedData/Build/Products/Debug-iphonesimulator/DeyimSandigi.app
+          xcrun simctl launch "$ID" com.deyimsandigi.app
+          sleep 20
+          xcrun simctl io "$ID" screenshot iphone.png
+          xcrun simctl spawn "$ID" launchctl list | grep com.deyimsandigi.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-ekrani
+          path: iphone.png

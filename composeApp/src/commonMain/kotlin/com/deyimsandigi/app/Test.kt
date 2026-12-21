@@ -1,0 +1,106 @@
+package com.deyimsandigi.app
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import kotlin.random.Random
+
+const val SORU_SAYISI = 10
+
+data class Soru(val deyim: Deyim, val secenekler: List<String>) {
+    val dogru: Int get() = secenekler.indexOf(deyim.anlam)
+}
+
+/** Aynı [testNo] hep aynı testi üretir; ekran dönse de sorular değişmez. */
+fun testUret(liste: List<Deyim>, testNo: Int, adet: Int = SORU_SAYISI): List<Soru> {
+    val r = Random(testNo)
+    return liste.shuffled(r).take(adet).map { d ->
+        val yanlislar = liste.filter { it.anlam != d.anlam }.shuffled(r).map { it.anlam }.distinct().take(3)
+        Soru(d, (yanlislar + d.anlam).shuffled(r))
+    }
+}
+
+/** [cevaplar]: her soruda seçilen şıkkın numarası, örneğin "0312". */
+fun dogruSayisi(sorular: List<Soru>, cevaplar: String): Int =
+    cevaplar.indices.count { cevaplar[it].digitToInt() == sorular[it].dogru }
+
+@Composable
+internal fun TestEkrani(
+    testNo: Int,
+    cevaplar: String,
+    cevapla: (Int) -> Unit,
+    yeniden: () -> Unit,
+    ac: (Deyim) -> Unit,
+) {
+    val sorular = remember(testNo) { testUret(deyimler, testNo) }
+    // Cevaptan sonra kullanıcı "Sıradaki" diyene kadar aynı soruda kalırız.
+    var soruNo by rememberSaveable(testNo) { mutableStateOf(cevaplar.length) }
+
+    key(soruNo) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (soruNo >= sorular.size) Sonuc(sorular, cevaplar, yeniden, ac)
+            else SoruIcerigi(sorular[soruNo], soruNo, sorular.size, cevaplar.getOrNull(soruNo)?.digitToInt(), cevapla) {
+                soruNo++
+            }
+        }
+    }
+}
+
+@Composable
+private fun SoruIcerigi(soru: Soru, no: Int, toplam: Int, secilen: Int?, cevapla: (Int) -> Unit, sonraki: () -> Unit) {
+    val renk = MaterialTheme.colorScheme
+    Text("Soru ${no + 1} / $toplam", style = MaterialTheme.typography.labelLarge, color = renk.onSurfaceVariant)
+    Text("Bu deyim ne anlama gelir?", style = MaterialTheme.typography.bodyLarge)
+    Baslik(soru.deyim.soz)
+    Spacer(Modifier.height(4.dp))
+    soru.secenekler.forEachIndexed { i, metin ->
+        val dogruSik = secilen != null && i == soru.dogru
+        val yanlisSecim = secilen == i && i != soru.dogru
+        OutlinedCard(
+            onClick = { if (secilen == null) cevapla(i) },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(12.dp),
+            colors = CardDefaults.outlinedCardColors(containerColor = renk.surfaceContainer),
+            border = BorderStroke(
+                if (dogruSik || yanlisSecim) 2.dp else 1.dp,
+                when { dogruSik -> renk.secondary; yanlisSecim -> renk.tertiary; else -> renk.outline },
+            ),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text(metin, style = MaterialTheme.typography.bodyLarge)
+                if (dogruSik) Text("Doğru cevap", color = renk.secondary, style = MaterialTheme.typography.labelLarge)
+                if (yanlisSecim) Text("Senin cevabın", color = renk.tertiary, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+    if (secilen != null) {
+        Button(onClick = sonraki, modifier = Modifier.fillMaxWidth()) {
+            Text(if (no + 1 == toplam) "Sonucu gör" else "Sıradaki soru")
+        }
+    }
+}
+
+@Composable
+private fun Sonuc(sorular: List<Soru>, cevaplar: String, yeniden: () -> Unit, ac: (Deyim) -> Unit) {
+    val dogru = dogruSayisi(sorular, cevaplar)
+    Baslik("$dogru / ${sorular.size} doğru")
+    Button(onClick = yeniden, modifier = Modifier.fillMaxWidth()) { Text("Yeni test") }
+    val yanlislar = sorular.filterIndexed { i, s -> cevaplar[i].digitToInt() != s.dogru }
+    if (yanlislar.isEmpty()) {
+        Text("Hepsini bildin!", style = MaterialTheme.typography.bodyLarge)
+    } else {
+        Text("Tekrar bakmak istersen", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        yanlislar.forEach { s -> DeyimKarti(s.deyim) { ac(s.deyim) } }
+    }
+}
