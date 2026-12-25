@@ -29,13 +29,13 @@ jobs:
       - name: IPA paketle
         run: |
           mkdir Payload
-          cp -R DerivedData/Build/Products/Release-iphoneos/DeyimSandigi.app Payload/
-          zip -qry DeyimSandigi.ipa Payload
-          ls -lh DeyimSandigi.ipa
+          cp -R DerivedData/Build/Products/Release-iphoneos/AfyonAgizSandigi.app Payload/
+          zip -qry AfyonAgizSandigi.ipa Payload
+          ls -lh AfyonAgizSandigi.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: DeyimSandigi-ipa
-          path: DeyimSandigi.ipa
+          name: AfyonAgizSandigi-ipa
+          path: AfyonAgizSandigi.ipa
           if-no-files-found: error
 
   # Uygulamayı iPhone simülatöründe açar; çökerse hata verir, ekran görüntüsünü saklar.
@@ -60,7 +60,7 @@ jobs:
         run: |
           ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for l in json.load(sys.stdin)['devices'].values() for d in l if d['name'].startswith('iPhone')))")
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID" -b
-          xcrun simctl install "$ID" DerivedData/Build/Products/Debug-iphonesimulator/DeyimSandigi.app
+          xcrun simctl install "$ID" DerivedData/Build/Products/Debug-iphonesimulator/AfyonAgizSandigi.app
           xcrun simctl launch "$ID" com.deyimsandigi.app
           sleep 20
           xcrun simctl io "$ID" screenshot iphone.png

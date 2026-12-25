@@ -43,7 +43,7 @@ internal fun ListeEkrani(
     ) {
         item {
             Column {
-                Baslik("Deyim Sandığı")
+                Baslik("Afyon Ağız Sandığı")
                 FlowRow(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,

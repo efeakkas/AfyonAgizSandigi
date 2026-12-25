@@ -11,7 +11,7 @@ targets:
     info:
       path: iosApp/Info.plist
       properties:
-        CFBundleDisplayName: Deyim Sandığı
+        CFBundleDisplayName: Afyon Ağız Sandığı
         CFBundleDevelopmentRegion: tr
         CFBundleShortVersionString: "0.2.0"
         CFBundleVersion: "2"
@@ -21,7 +21,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.deyimsandigi.app
-        PRODUCT_NAME: DeyimSandigi
+        PRODUCT_NAME: AfyonAgizSandigi
         TARGETED_DEVICE_FAMILY: "1"
         ENABLE_USER_SCRIPT_SANDBOXING: "NO"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

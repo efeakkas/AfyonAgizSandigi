@@ -37,7 +37,7 @@ internal fun AyarlarEkrani(yore: Yore, yoreDegisti: (Yore) -> Unit, kaynaklariAc
         Spacer(Modifier.height(4.dp))
         AltBaslik("Uygulama hakkında")
         Text(
-            "Deyim Sandığı, yöre ağızlarında unutulmaya yüz tutan kelime ve deyimleri bugünün Türkçesiyle " +
+            "Afyon Ağız Sandığı, yöre ağızlarında unutulmaya yüz tutan kelime ve deyimleri bugünün Türkçesiyle " +
                 "açıklar. İnternet bağlantısı olmadan çalışır.",
         )
         OutlinedButton(onClick = kaynaklariAc, modifier = Modifier.fillMaxWidth()) {
