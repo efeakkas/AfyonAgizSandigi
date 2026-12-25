@@ -1,8 +1,8 @@
-# Deyim Sandığı
+# Afyon Ağız Sandığı
 
 **Türkçe** | [English](#english)
 
-Yöre ağızlarında unutulmaya yüz tutan kelime ve deyimleri bugünün Türkçesiyle açıklayan Android ve iPhone uygulaması. Lise öğrencileri tarafından yürütülen bir **TÜBİTAK 2204-A** araştırma projesi için geliştiriliyor.
+Yöre ağızlarında unutulmaya yüz tutan kelime ve deyimleri bugünün Türkçesiyle açıklayan Android ve iPhone uygulaması. Lise öğrencileri tarafından yürütülen bir **TÜBİTAK 2204-A** araştırma projesi için geliştiriliyor. Önceki adı **Deyim Sandığı**'ydı.
 
 <p>
   <img src="gorseller/liste.png" width="200" alt="Afyonkarahisar sözlerinin listesi ve günün sözü">
@@ -76,7 +76,7 @@ Kod her yüklendiğinde GitHub Actions IPA'yı derler ve uygulamayı iPhone sim�
 
 ## English
 
-**Deyim Sandığı** ("The Idiom Chest") is an Android and iPhone app that explains words and idioms from Turkish regional dialects that are falling out of use. The app itself is in Turkish. It is being developed by high school students for **TÜBİTAK 2204-A**, a national research competition in Türkiye.
+**Afyon Ağız Sandığı** ("The Afyon Dialect Chest", formerly *Deyim Sandığı*) is an Android and iPhone app that explains words and idioms from Turkish regional dialects that are falling out of use. The app itself is in Turkish. It is being developed by high school students for **TÜBİTAK 2204-A**, a national research competition in Türkiye.
 
 ### Features
 
