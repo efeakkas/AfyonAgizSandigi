@@ -5,8 +5,8 @@ import androidx.compose.ui.window.ComposeUIViewController
 import platform.Foundation.NSUserDefaults
 
 private object IosDepo : Depo {
-    override fun oku() = NSUserDefaults.standardUserDefaults.stringForKey("favoriler").orEmpty()
-    override fun yaz(metin: String) = NSUserDefaults.standardUserDefaults.setObject(metin, "favoriler")
+    override fun oku(anahtar: String) = NSUserDefaults.standardUserDefaults.stringForKey(anahtar).orEmpty()
+    override fun yaz(anahtar: String, metin: String) = NSUserDefaults.standardUserDefaults.setObject(metin, anahtar)
 }
 
 /** iOS uygulaması ekranı buradan açar. */

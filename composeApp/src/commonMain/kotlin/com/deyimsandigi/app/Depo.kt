@@ -1,11 +1,23 @@
 package com.deyimsandigi.app
 
-/** Favorileri telefonda saklar. Android ve iOS kendi saklama yöntemini verir. */
+/** Ayarları ve favorileri telefonda saklar. Android ve iOS kendi saklama yöntemini verir. */
 interface Depo {
-    fun oku(): String
-    fun yaz(metin: String)
+    fun oku(anahtar: String): String
+    fun yaz(anahtar: String, metin: String)
 }
 
-fun favorileriCoz(metin: String): Set<String> = metin.split('\n').filter { it.isNotBlank() }.toSet()
+private const val YORE = "yore"
+private const val FAVORILER = "favoriler"
 
-fun favorileriYaz(favoriler: Set<String>): String = favoriler.joinToString("\n")
+/** Kayıt yoksa ya da tanınmıyorsa Afyonkarahisar ile başlar. */
+fun Depo.yoreOku(): Yore = Yore.entries.find { it.name == oku(YORE) } ?: Yore.AFYON
+
+fun Depo.yoreYaz(yore: Yore) = yaz(YORE, yore.name)
+
+/** Uygulamadan çıkarılmış sözler favorilerden de düşer. */
+fun Depo.favorileriOku(): Set<String> {
+    val kayitli = oku(FAVORILER).split('\n').toSet()
+    return butunSozler.map { it.kimlik }.filter { it in kayitli }.toSet()
+}
+
+fun Depo.favorileriYaz(favoriler: Set<String>) = yaz(FAVORILER, favoriler.joinToString("\n"))

@@ -13,8 +13,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val tercihler = getSharedPreferences("deyim", MODE_PRIVATE)
         val depo = object : Depo {
-            override fun oku() = tercihler.getString("favoriler", "").orEmpty()
-            override fun yaz(metin: String) = tercihler.edit().putString("favoriler", metin).apply()
+            override fun oku(anahtar: String) = tercihler.getString(anahtar, "").orEmpty()
+            override fun yaz(anahtar: String, metin: String) = tercihler.edit().putString(anahtar, metin).apply()
         }
         setContent { Tema { App(depo) } }
     }

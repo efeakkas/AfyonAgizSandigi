@@ -13,8 +13,8 @@ targets:
       properties:
         CFBundleDisplayName: Deyim Sandığı
         CFBundleDevelopmentRegion: tr
-        CFBundleShortVersionString: "0.1.1"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: "0.2.0"
+        CFBundleVersion: "2"
         CADisableMinimumFrameDurationOnPhone: true
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]

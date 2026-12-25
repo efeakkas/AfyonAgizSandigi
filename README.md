@@ -2,33 +2,43 @@
 
 **Türkçe** | [English](#english)
 
-Unutulmaya yüz tutan kelime, deyim ve atasözlerini açıklayan Android ve iPhone uygulaması.
+Yöre ağızlarında unutulmaya yüz tutan kelime ve deyimleri bugünün Türkçesiyle açıklayan Android ve iPhone uygulaması. Lise öğrencileri tarafından yürütülen bir **TÜBİTAK 2204-A** araştırma projesi için geliştiriliyor.
 
-Afyonkarahisar merkez ve ilçelerindeki yöresel sözleri derlemeyi amaçlayan bir **TÜBİTAK 2204-A** lise araştırma projesi için geliştiriliyor.
-
-> **Şu anki durum (0.1.1):** Uygulama çalışıyor, ancak içindeki 40 deyim genel örneklerdir; Afyonkarahisar'dan derlenmemiştir. Derlenen sözler eklendikçe bunların yerini alacak.
+<p>
+  <img src="gorseller/liste.png" width="200" alt="Afyonkarahisar sözlerinin listesi ve günün sözü">
+  <img src="gorseller/ayarlar.png" width="200" alt="Ayarlar ekranında yöre seçimi">
+  <img src="gorseller/detay.png" width="200" alt="Fafatuka kelimesinin anlamı ve başka yöredeki karşılığı">
+  <img src="gorseller/test.png" width="200" alt="Çoktan seçmeli test sorusu">
+</p>
 
 ## Neler var?
 
-- **Arama:** Deyime veya anlamına göre arama
-- **Açıklama:** Anlamı, örnek cümlesi, bugünkü karşılığı ve biliniyorsa kökeni
-- **Günün deyimi**
-- **Favoriler**
-- **Test:** 10 soruluk "Bu deyim ne anlama gelir?" testi
-- **Kaynaklar** sayfası
-- Açık ve koyu tema
+- **Yöre seçimi:** Ayarlardan yöre değişince sözler, günün sözü ve test de o yöreye göre değişir.
+- **Açıklama:** Her sözün anlamı, örnek cümlesi, kaydedildiği yer ve kaynağı
+- **Başka yörelerde ne denir?** Kelebeğe Rize'de *fafatuka*, Kahramanmaraş'ta *elepenek* denmesi gibi
+- **Arama:** Söze, anlamına veya ilçeye göre. Büyük harf ve Türkçe karakter fark etmez.
+- **Test:** Seçilen yöreden 10 soru
+- **Favoriler**, açık ve koyu tema
+- İnternet bağlantısı olmadan çalışır, kişisel veri toplamaz.
 
-## Planlananlar
+## Yöreler
 
-- Afyonkarahisar'dan derlenen kelime, deyim ve atasözleri
-- İlçeye göre filtreleme
-- QR kodla açılan etkileşimli kültür haritası
+| Yöre | Kelime | Deyim | Kaynak |
+|---|---:|---:|---|
+| Afyonkarahisar | 29 | 19 | [Karaoğlu ve Alan, 2022](https://doi.org/10.29000/rumelide.1221913); [Tan, 2018](https://tdk.gov.tr/wp-content/uploads/2018/03/18_Nail-TAN-_-Emirda%C4%9F-A%C4%9Fz%C4%B1nda-Atas%C3%B6zleri.pdf) |
+| Denizli | 35 | 24 | [Büke, 2020](https://dergipark.org.tr/tr/download/article-file/1195868); [Biray, 2009](https://doi.org/10.7827/TurkishStudies.976) |
+| Kahramanmaraş | 27 | 20 | [Kirik, 2025](https://doi.org/10.29029/busbed.1763027) |
+| Konya | 31 | 11 | [Gürsoy, 2020](https://doi.org/10.47948/efad.817377) |
+| Malatya | 39 | 17 | [Gülseren, 2019](https://dergipark.org.tr/tr/download/article-file/911325); [Gülseren, 2016](https://doi.org/10.22464/diyalektolog.72) |
+| Rize | 35 | 10 | [Yılmaz Çal ve Altunsu, 2024](https://dergipark.org.tr/tr/pub/turkded/article/1498698) |
+
+Sözler bu yayınlardan alınmış, anlamlar kısaltılarak yeniden yazılmış, söylenişler günümüz alfabesiyle sadeleştirilmiştir. Örnek cümleler uygulama için yazılmıştır; yörede kaydedilmiş konuşmalar değildir. Tam künyeler uygulamadaki **Kaynaklar** sayfasındadır.
 
 ## Kurulum
 
 ### Android
 
-[Releases](../../releases) sayfasındaki `DeyimSandigi-0.1.1.apk` dosyasını telefona indirip açın. Telefon sorarsa bilinmeyen kaynaktan yüklemeye izin verin. Android 8.0 ve üstü gerekir.
+[Releases](../../releases) sayfasındaki en yeni `.apk` dosyasını telefona indirip açın. Telefon sorarsa bilinmeyen kaynaktan yüklemeye izin verin. Android 8.0 ve üstü gerekir.
 
 Kaynak koddan çalıştırmak için:
 
@@ -38,13 +48,17 @@ Kaynak koddan çalıştırmak için:
 
 ### iPhone
 
-[Releases](../../releases) sayfasındaki `DeyimSandigi-0.1.1.ipa` dosyasını indirin. Dosya **imzasızdır**, kurmak için Sideloadly gibi bir araçla kendi Apple ID'nizle imzalamanız gerekir.
-
-iOS 15 ve üstü gerekir. Uygulama iPhone simülatöründe denendi, gerçek telefonda henüz denenmedi.
+[Releases](../../releases) sayfasındaki en yeni `.ipa` dosyasını indirin. Dosya **imzasızdır**, kurmak için Sideloadly gibi bir araçla kendi Apple ID'nizle imzalamanız gerekir. iOS 15 ve üstü gerekir.
 
 ## Yeni söz ekleme
 
-[`Deyimler.kt`](composeApp/src/commonMain/kotlin/com/deyimsandigi/app/Deyimler.kt) dosyasındaki kalıplardan birini kopyalayıp doldurun. Başka bir yeri değiştirmeniz gerekmez. `kaynak` alanını doldurursanız uygulama, köken bilgisinin altında kaynağı gösterir.
+Her yörenin sözleri [`yoreler`](composeApp/src/commonMain/kotlin/com/deyimsandigi/app/yoreler) klasöründe kendi dosyasındadır. Bir satırı kopyalayıp doldurmanız yeterlidir:
+
+```kotlin
+kelime("Sındı", "Makas.", "Kumaşı kesecektim ama sındıyı bulamadım.", kavram = "makas", yer = "Dinar, Evciler")
+```
+
+Sıra: söz, anlam, örnek cümle. `yer` sözün kaydedildiği ilçedir. `kavram` isteğe bağlıdır; aynı kavramı taşıyan sözler "Başka yörelerde ne denir?" bölümünde birbirine bağlanır. Yeni bir yayından söz ekliyorsanız künyesini [`Kaynaklar.kt`](composeApp/src/commonMain/kotlin/com/deyimsandigi/app/Kaynaklar.kt) dosyasına yazın.
 
 ## Teknik bilgi
 
@@ -62,36 +76,28 @@ Kod her yüklendiğinde GitHub Actions IPA'yı derler ve uygulamayı iPhone sim�
 
 ## English
 
-**Deyim Sandığı** ("The Idiom Chest") is an Android and iPhone app that explains Turkish words, idioms and proverbs that are falling out of use. The app itself is in Turkish.
-
-It is being developed for a high school research project for **TÜBİTAK 2204-A**, a national research competition in Türkiye. The project aims to collect local expressions from the city of Afyonkarahisar and its districts.
-
-> **Current status (0.1.1):** The app works, but its 40 idioms are general examples and were not collected in Afyonkarahisar. They will be replaced as local expressions are collected.
+**Deyim Sandığı** ("The Idiom Chest") is an Android and iPhone app that explains words and idioms from Turkish regional dialects that are falling out of use. The app itself is in Turkish. It is being developed by high school students for **TÜBİTAK 2204-A**, a national research competition in Türkiye.
 
 ### Features
 
-- **Search** by idiom or meaning
-- **Explanations** with the meaning, an example sentence, the present-day equivalent and, where known, the origin
-- **Idiom of the day**
-- **Favourites**
-- **Quiz** with 10 questions
-- **Sources** page
-- Light and dark themes
+- **Six regions:** Afyonkarahisar, Denizli, Kahramanmaraş, Konya, Malatya and Rize. Changing the region in Settings changes the word list, the word of the day and the quiz.
+- **Explanations** with the meaning, an example sentence, the place where the expression was recorded and the source
+- **Cross-region links** that show what the same thing is called elsewhere
+- **Search** by expression, meaning or district
+- **Quiz** with 10 questions from the selected region
+- **Favourites**, light and dark themes
+- Works offline and collects no personal data
 
-### Planned
-
-- Words, idioms and proverbs collected in Afyonkarahisar
-- Filtering by district
-- An interactive culture map opened with QR codes
+The 196 words and 101 idioms come from the academic publications listed in the table above. Meanings were shortened and rewritten, and spellings were simplified to the standard alphabet. The example sentences were written for the app and are not recorded speech.
 
 ### Installation
 
-**Android 8.0 or later:** Download `DeyimSandigi-0.1.1.apk` from the [Releases](../../releases) page and open it on your phone. Allow installation from unknown sources if asked.
+**Android 8.0 or later:** Download the latest `.apk` from the [Releases](../../releases) page and open it on your phone. Allow installation from unknown sources if asked.
 
-**iPhone, iOS 15 or later:** Download `DeyimSandigi-0.1.1.ipa` from the same page. The file is **unsigned**, so you need to sign it with your own Apple ID using a tool such as Sideloadly. It has been tested in the iPhone simulator, but not yet on a real phone.
+**iPhone, iOS 15 or later:** Download the latest `.ipa` from the same page. The file is **unsigned**, so you need to sign it with your own Apple ID using a tool such as Sideloadly.
 
 **From source:** Open the repository in Android Studio (Meerkat Feature Drop 2024.3.2 or later), wait for the Gradle sync to finish, select `composeApp` and press **Run**.
 
 ### Technical details
 
-The app is written in Kotlin with Compose Multiplatform. The screens and idioms are shared between both platforms in `commonMain`. To add an idiom, copy one of the entries in [`Deyimler.kt`](composeApp/src/commonMain/kotlin/com/deyimsandigi/app/Deyimler.kt) and fill it in.
+The app is written in Kotlin with Compose Multiplatform. The screens and data are shared between both platforms in `commonMain`. Each region has its own file in [`yoreler`](composeApp/src/commonMain/kotlin/com/deyimsandigi/app/yoreler).

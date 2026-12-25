@@ -9,21 +9,22 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlin.random.Random
 
 const val SORU_SAYISI = 10
 
-data class Soru(val deyim: Deyim, val secenekler: List<String>) {
-    val dogru: Int get() = secenekler.indexOf(deyim.anlam)
+data class Soru(val soz: Soz, val secenekler: List<String>) {
+    val dogru: Int get() = secenekler.indexOf(soz.anlam)
 }
 
 /** Aynı [testNo] hep aynı testi üretir; ekran dönse de sorular değişmez. */
-fun testUret(liste: List<Deyim>, testNo: Int, adet: Int = SORU_SAYISI): List<Soru> {
+fun testUret(liste: List<Soz>, testNo: Int, adet: Int = SORU_SAYISI): List<Soru> {
     val r = Random(testNo)
     return liste.shuffled(r).take(adet).map { d ->
-        val yanlislar = liste.filter { it.anlam != d.anlam }.shuffled(r).map { it.anlam }.distinct().take(3)
+        // Yanlış şıklar önce aynı türden seçilir; yoksa kelime ile deyim kolayca ayırt edilir.
+        val yanlislar = liste.filter { it.anlam != d.anlam }.shuffled(r).sortedBy { it.tur != d.tur }
+            .map { it.anlam }.distinct().take(3)
         Soru(d, (yanlislar + d.anlam).shuffled(r))
     }
 }
@@ -34,13 +35,14 @@ fun dogruSayisi(sorular: List<Soru>, cevaplar: String): Int =
 
 @Composable
 internal fun TestEkrani(
+    yore: Yore,
     testNo: Int,
     cevaplar: String,
     cevapla: (Int) -> Unit,
     yeniden: () -> Unit,
-    ac: (Deyim) -> Unit,
+    ac: (Soz) -> Unit,
 ) {
-    val sorular = remember(testNo) { testUret(deyimler, testNo) }
+    val sorular = remember(yore, testNo) { testUret(sozler(yore), testNo) }
     // Cevaptan sonra kullanıcı "Sıradaki" diyene kadar aynı soruda kalırız.
     var soruNo by rememberSaveable(testNo) { mutableStateOf(cevaplar.length) }
 
@@ -50,7 +52,7 @@ internal fun TestEkrani(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (soruNo >= sorular.size) Sonuc(sorular, cevaplar, yeniden, ac)
-            else SoruIcerigi(sorular[soruNo], soruNo, sorular.size, cevaplar.getOrNull(soruNo)?.digitToInt(), cevapla) {
+            else SoruIcerigi(sorular[soruNo], soruNo, yore, sorular.size, cevaplar.getOrNull(soruNo)?.digitToInt(), cevapla) {
                 soruNo++
             }
         }
@@ -58,11 +60,11 @@ internal fun TestEkrani(
 }
 
 @Composable
-private fun SoruIcerigi(soru: Soru, no: Int, toplam: Int, secilen: Int?, cevapla: (Int) -> Unit, sonraki: () -> Unit) {
+private fun SoruIcerigi(soru: Soru, no: Int, yore: Yore, toplam: Int, secilen: Int?, cevapla: (Int) -> Unit, sonraki: () -> Unit) {
     val renk = MaterialTheme.colorScheme
-    Text("Soru ${no + 1} / $toplam", style = MaterialTheme.typography.labelLarge, color = renk.onSurfaceVariant)
-    Text("Bu deyim ne anlama gelir?", style = MaterialTheme.typography.bodyLarge)
-    Baslik(soru.deyim.soz)
+    Text("${yore.ad} · Soru ${no + 1} / $toplam", style = MaterialTheme.typography.labelLarge, color = renk.onSurfaceVariant)
+    Text("Bu ${if (soru.soz.tur == Tur.DEYIM) "deyim" else "kelime"} ne anlama gelir?", style = MaterialTheme.typography.bodyLarge)
+    Baslik(soru.soz.soz)
     Spacer(Modifier.height(4.dp))
     soru.secenekler.forEachIndexed { i, metin ->
         val dogruSik = secilen != null && i == soru.dogru
@@ -92,7 +94,7 @@ private fun SoruIcerigi(soru: Soru, no: Int, toplam: Int, secilen: Int?, cevapla
 }
 
 @Composable
-private fun Sonuc(sorular: List<Soru>, cevaplar: String, yeniden: () -> Unit, ac: (Deyim) -> Unit) {
+private fun Sonuc(sorular: List<Soru>, cevaplar: String, yeniden: () -> Unit, ac: (Soz) -> Unit) {
     val dogru = dogruSayisi(sorular, cevaplar)
     Baslik("$dogru / ${sorular.size} doğru")
     Button(onClick = yeniden, modifier = Modifier.fillMaxWidth()) { Text("Yeni test") }
@@ -100,7 +102,7 @@ private fun Sonuc(sorular: List<Soru>, cevaplar: String, yeniden: () -> Unit, ac
     if (yanlislar.isEmpty()) {
         Text("Hepsini bildin!", style = MaterialTheme.typography.bodyLarge)
     } else {
-        Text("Tekrar bakmak istersen", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        yanlislar.forEach { s -> DeyimKarti(s.deyim) { ac(s.deyim) } }
+        AltBaslik("Tekrar bakmak istersen")
+        yanlislar.forEach { s -> SozKarti(s.soz) { ac(s.soz) } }
     }
 }
