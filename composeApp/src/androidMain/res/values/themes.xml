@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.DeyimSandigi" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+    </style>
+    <color name="zemin">#F3F6FB</color>
+</resources>
